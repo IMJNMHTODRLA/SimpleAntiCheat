@@ -2,9 +2,7 @@ package _RedGold__.simpleAntiCheat.checks
 
 import _RedGold__.simpleAntiCheat.players.ACPlayer
 
-abstract class Check(
-    private val player: ACPlayer
-) {
+abstract class Check(protected val player: ACPlayer) {
     abstract val checkName: String
     abstract val setbackViolation: Long
 
@@ -12,8 +10,8 @@ abstract class Check(
         private set
     var isEnable: Boolean = true
 
-    private fun flag() = isEnable && ++violation > setbackViolation
-    private fun setback() {
+    protected fun flag() = isEnable && ++violation > setbackViolation
+    protected fun setback() {
         if (!isEnable) return
         if (violation < setbackViolation) return
 
@@ -21,7 +19,7 @@ abstract class Check(
         violation = 0
     }
 
-    private fun flagAndSetback() {
+    protected fun flagAndSetback() {
         if (flag()) setback()
     }
 }
