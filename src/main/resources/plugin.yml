@@ -1,6 +1,6 @@
 name: SimpleAntiCheat
 version: '${version}'
-description: "github: "
+description: "github: https://github.com/IMJNMHTODRLA/SimpleAntiCheat"
 
 main: _RedGold__.simpleAntiCheat.SimpleAntiCheat
 api-version: '26.3'
