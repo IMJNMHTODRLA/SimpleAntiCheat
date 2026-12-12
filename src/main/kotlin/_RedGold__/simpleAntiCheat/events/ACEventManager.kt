@@ -9,10 +9,6 @@ import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientPl
 class ACEventManager : PacketListenerAbstract(PacketListenerPriority.LOW) {
     private val playerPositionEvents = mutableSetOf<PlayerPositionEvent>()
 
-    init {
-
-    }
-
     fun addEvents(it: Any) {
         if (it is PlayerPositionEvent) playerPositionEvents.add(it)
     }

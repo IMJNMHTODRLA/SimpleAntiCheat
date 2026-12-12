@@ -1,6 +1,25 @@
 name: SimpleAntiCheat
 version: '${version}'
+description: "github: "
 
 main: _RedGold__.simpleAntiCheat.SimpleAntiCheat
 api-version: '26.3'
 load: STARTUP
+
+commands:
+  ac:
+    description: 이 서버의 주인장이 만든 개쩌는 A.N.T.I. CHEAT 메인 명령어
+    usage: /ac [settings]
+    permission: simpleac.normal
+  ac_admin:
+    description: 이 서버의 주인장이 만든 개쩌는 A.N.T.I. CHEAT 관리자 명령어
+    usage: /ac_admin [player] [enable|disable]
+    permission: simpleac.admin
+
+permissions:
+  simpleac.normal:
+    description: 이 안티치트의 매우 평범한 권한
+    default: true
+  simpleac.admin:
+    description: 이 안티치트의 엄청나고 서버 절대적 권력인 관리자 권한
+    default: op

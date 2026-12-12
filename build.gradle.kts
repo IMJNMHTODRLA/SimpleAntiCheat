@@ -14,8 +14,6 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
     compileOnly("com.github.retrooper:packetevents-spigot:2.15.0")
-    implementation(kotlin("reflect"))
-    implementation("org.reflections:reflections:0.10.2")
 }
 
 kotlin {

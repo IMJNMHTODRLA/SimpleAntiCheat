@@ -8,37 +8,65 @@ import net.kyori.adventure.text.minimessage.MiniMessage
 import org.bukkit.Bukkit
 import org.bukkit.Location
 import org.bukkit.entity.Player
+import org.bukkit.plugin.java.JavaPlugin
 
-class ACPlayer(val user: User) {
+class ACPlayer(plugin: JavaPlugin, val user: User) {
     private val miniMsg = MiniMessage.miniMessage()
 
+    val checkManager = CheckManager(plugin, this)
+    val settings = ACPlayerSettings()
+
+    val player: Player? get() = Bukkit.getPlayer(user.uuid)
+    val location: Location? get() = player?.location?.clone()
+
     init {
-        SimpleAC.instance.eventManager.addEvents(this)
+        SimpleAC.instance.eventManager.addEvents(checkManager)
     }
 
-    val checkManager = CheckManager(this)
-    val player: Player? get() = Bukkit.getPlayer(user.uuid)
-    val location: Location? = player?.location?.clone()
+    private var nextTeleport: Location? = null
 
+    private var lastLocationTime: Long = 0
     var lastLocation: Location? = null
         private set
 
     fun update() {
-        lastLocation = location?.clone()
+        nextTeleport?.let {
+            player?.teleport(it)
+            nextTeleport = null
+        }
+
+        val passedTime = System.currentTimeMillis() - lastLocationTime
+
+        if (passedTime > 50) {
+            lastLocation = location?.clone()
+            lastLocationTime = System.currentTimeMillis()
+        }
     }
 
-    fun playerSetback(check: Check) {
+    fun playerFlag(check: Check) {
+        if (settings.sendFlagMessage) {
+            val message = miniMsg.deserialize("<dark_gray>[check_name: ${check.checkName}, VL: ${check.violation}]")
+            user.sendMessage(message)
+        }
+
+        lastLocationTime = System.currentTimeMillis() + 50
+    }
+
+    fun playerSetback() {
         val player = player?: return
 
         if (!player.isOnline) return
 
-        val message = miniMsg.deserialize("""
-            <dark_gray><italic>너...🔥🔥 지금🕧🕧 <red><bold><italic>⚠️⚠️안.티.치.트⚠️⚠️<dark_gray><italic>에 <white><italic><bold>*Checked*<dark_gray><italic>됐어☣️☣️⚠️⚠️⚠️💀💀😎😎 
-            <dark_gray><italic>핵☣️ 사용 가능✅ 서버라 하더라도, <white><bold><italic>서버에 영향이 안 가는 정도로만 하자! 
-            <dark_gray>[check_name: ${check.checkName}, violation: ${check.violation}]
-        """.trimIndent().replace("\n", " "))
+        if (settings.sendSetbackMessage) {
+            val message = miniMsg.deserialize("""
+                <dark_gray><italic>너...🔥🔥 지금 <reset><red><bold>안.티.치.트<reset><dark_gray><italic>에 <reset><white><bold>*Checked*<reset><dark_gray><italic>됐어
+                <reset><green>핵 가능✅ <dark_gray><italic>서버라 하더라도, <reset><white><bold>서버에 영향이 안 가는 정도로만 하자!
+            """.trimIndent())
 
-        user.sendMessage(message)
-        player.teleport(lastLocation?: player.location)
+            user.sendMessage(message)
+        }
+
+        nextTeleport = lastLocation?: player.location
+        lastLocationTime = System.currentTimeMillis() + 50
     }
 }

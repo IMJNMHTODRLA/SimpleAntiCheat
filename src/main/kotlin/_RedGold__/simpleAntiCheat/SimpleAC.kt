@@ -19,11 +19,11 @@ class SimpleAC(plugin: JavaPlugin) {
         }
     }
 
+    val eventManager = ACEventManager()
+    val playerManager = ACPlayerManager(plugin)
+
     init {
         PacketEvents.getAPI().eventManager
-            .registerListener(instance.eventManager)
+            .registerListener(eventManager)
     }
-
-    val eventManager: ACEventManager = ACEventManager()
-    val playerManager: ACPlayerManager = ACPlayerManager(plugin)
 }

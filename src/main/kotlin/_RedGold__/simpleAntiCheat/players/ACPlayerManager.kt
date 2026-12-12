@@ -5,7 +5,7 @@ import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
 import java.util.UUID
 
-class ACPlayerManager(plugin: JavaPlugin) {
+class ACPlayerManager(private val plugin: JavaPlugin) {
     private class ACPlayerUpdater(plugin: JavaPlugin, players: ACPlayerManager) {
         init {
             Bukkit.getScheduler().runTaskTimer(plugin, Runnable {
@@ -19,7 +19,7 @@ class ACPlayerManager(plugin: JavaPlugin) {
     private val updater: ACPlayerUpdater = ACPlayerUpdater(plugin, this)
     private val players: MutableMap<UUID, ACPlayer> = mutableMapOf()
 
-    fun add(user: User) = players.put(user.uuid, ACPlayer(user))
+    fun add(user: User) = players.put(user.uuid, ACPlayer(plugin, user))
     fun remove(uuid: UUID) = players.remove(uuid)
 
     fun get(uuid: UUID) = players[uuid]
