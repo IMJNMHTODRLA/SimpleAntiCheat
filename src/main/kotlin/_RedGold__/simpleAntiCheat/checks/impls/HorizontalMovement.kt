@@ -32,7 +32,7 @@ class HorizontalMovement(plugin: JavaPlugin, player: ACPlayer) :
         if (dx == 0.0 && dz == 0.0) return
 
         val distance = sqrt(dx * dx + dz * dz)
-        if (distance > 4.0) flagAndSetback()
+        if (distance > 3.0) flagAndSetback()
     }
 
     override fun onPositionReceive(event: WrapperPlayClientPlayerPosition) {
