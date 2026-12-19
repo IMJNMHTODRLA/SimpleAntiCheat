@@ -4,6 +4,7 @@ import _RedGold__.simpleAntiCheat.SimpleAC
 import _RedGold__.simpleAntiCheat.events.behaviors.*
 import com.github.retrooper.packetevents.event.*
 import com.github.retrooper.packetevents.protocol.packettype.PacketType
+import com.github.retrooper.packetevents.protocol.player.User
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientPlayerPosition
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientVehicleMove
 
@@ -31,20 +32,20 @@ class ACEventManager : PacketListenerAbstract(PacketListenerPriority.LOW) {
         when (event.packetType) {
             PacketType.Play.Client.PLAYER_POSITION,
             PacketType.Play.Client.PLAYER_POSITION_AND_ROTATION ->
-                onPositionReceive(WrapperPlayClientPlayerPosition(event))
+                onPositionReceive(event.user, WrapperPlayClientPlayerPosition(event))
 
             PacketType.Play.Client.VEHICLE_MOVE ->
-                onVehiclePositionReceive(WrapperPlayClientVehicleMove(event))
+                onVehiclePositionReceive(event.user, WrapperPlayClientVehicleMove(event))
         }
     }
 
-    fun onPositionReceive(wrapper: WrapperPlayClientPlayerPosition) {
+    fun onPositionReceive(user: User, wrapper: WrapperPlayClientPlayerPosition) {
         for (event in playerPositionEvents)
-            event.onPositionReceive(wrapper)
+            event.onPositionReceive(user, wrapper)
     }
 
-    fun onVehiclePositionReceive(wrapper: WrapperPlayClientVehicleMove) {
+    fun onVehiclePositionReceive(user: User, wrapper: WrapperPlayClientVehicleMove) {
         for (event in vehiclePositionEvents)
-            event.onVehiclePositionReceive(wrapper)
+            event.onVehiclePositionReceive(user, wrapper)
     }
 }
