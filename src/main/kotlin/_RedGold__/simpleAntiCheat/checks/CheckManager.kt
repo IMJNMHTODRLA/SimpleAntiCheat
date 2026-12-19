@@ -2,14 +2,19 @@ package _RedGold__.simpleAntiCheat.checks
 
 import _RedGold__.simpleAntiCheat.checks.impls.*
 import _RedGold__.simpleAntiCheat.checks.types.PlayerPositionListener
+import _RedGold__.simpleAntiCheat.checks.types.VehiclePositionListener
 import _RedGold__.simpleAntiCheat.events.behaviors.PlayerPositionEvent
+import _RedGold__.simpleAntiCheat.events.behaviors.VehiclePositionEvent
 import _RedGold__.simpleAntiCheat.players.ACPlayer
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientPlayerPosition
+import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientVehicleMove
 import org.bukkit.plugin.java.JavaPlugin
 
-class CheckManager(plugin: JavaPlugin, player: ACPlayer) : PlayerPositionEvent {
+class CheckManager(plugin: JavaPlugin, player: ACPlayer) : PlayerPositionEvent, VehiclePositionEvent {
     private val checks = mutableSetOf<Check>()
+
     private val playerPositionListener = mutableSetOf<PlayerPositionListener>()
+    private val vehiclePositionListener = mutableSetOf<VehiclePositionListener>()
 
     init {
         val hMovement = HorizontalMovement(plugin, player)
@@ -20,6 +25,14 @@ class CheckManager(plugin: JavaPlugin, player: ACPlayer) : PlayerPositionEvent {
 
         playerPositionListener.add(hMovement)
         playerPositionListener.add(vMovement)
+
+        vehiclePositionListener.add(hMovement)
+        vehiclePositionListener.add(vMovement)
+    }
+
+    fun setAllEnableType(boolean: Boolean) {
+        for (check in checks)
+            check.isEnable = boolean
     }
 
     override fun onPositionReceive(wrapper: WrapperPlayClientPlayerPosition) {
@@ -27,8 +40,8 @@ class CheckManager(plugin: JavaPlugin, player: ACPlayer) : PlayerPositionEvent {
             listener.onPositionReceive(wrapper)
     }
 
-    fun setAllEnableType(boolean: Boolean) {
-        for (check in checks)
-            check.isEnable = boolean
+    override fun onVehiclePositionReceive(wrapper: WrapperPlayClientVehicleMove) {
+        for (listener in vehiclePositionListener)
+            listener.onVehiclePositionReceive(wrapper)
     }
 }

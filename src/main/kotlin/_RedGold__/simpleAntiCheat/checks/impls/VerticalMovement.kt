@@ -27,9 +27,9 @@ class VerticalMovement(plugin: JavaPlugin, player: ACPlayer) :
         if (dy == 0.0) return
 
         if (dy > 0.0)
-            if (dy > 2.0) flagAndSetback()
+            if (dy > 5.0) flagAndSetback()
         else
-            if (abs(dy) > 8.0) flagAndSetback()
+            if (abs(dy) > 10.0) flagAndSetback()
     }
 
 
